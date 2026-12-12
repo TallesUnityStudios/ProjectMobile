@@ -15,6 +15,9 @@ public class PlayerController : Singleton<PlayerController>
     [Header("Coins Collector")]
     public GameObject coinsCollector;
 
+    [Header("Animation")]
+    public AnimatorManager animatorManager;
+
     [Header("Lerp")]
     public Transform target;
     public float lerpSpeed = 5f;
@@ -55,7 +58,11 @@ public class PlayerController : Singleton<PlayerController>
     {
         if(collision.transform.tag == tagToCheckEnemy)
         {
-            if(!invincible) EndGame();
+            if (!invincible)
+            {
+                MoveBack();
+                EndGame(AnimatorManager.AnimationType.DEAD);
+            }
         }
     }
     private void OnTriggerEnter(Collider other)
@@ -66,15 +73,22 @@ public class PlayerController : Singleton<PlayerController>
         }
     }
 
-    private void EndGame()
+    private void MoveBack()
+    {
+        transform.DOMoveZ(-2, 0.3f).SetRelative();
+    }
+
+    private void EndGame(AnimatorManager.AnimationType animationType = AnimatorManager.AnimationType.IDLE)
     {
         _canRun = false;
         endScreen.SetActive(true);
+        animatorManager.Play(animationType);
     }
 
     public void StartToRun()
     {
         _canRun = true;
+        animatorManager.Play(AnimatorManager.AnimationType.RUN);
     }
 
     #region Power Ups
