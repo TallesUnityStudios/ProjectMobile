@@ -14,13 +14,14 @@ public class AnimatorManager : MonoBehaviour
         DEAD
     }
     
-    public void Play(AnimationType type)
+    public void Play(AnimationType type, float currentSpeedFactor = 1f)
     {
         foreach (var setup in animationSetups)
         {
             if (setup.type == type)
             {
                 animator.SetTrigger(setup.trigger);
+                animator.speed = setup.Speed * currentSpeedFactor;
                 break;
             }
         }
@@ -48,4 +49,5 @@ public class AnimationSetup
 {
     public AnimatorManager.AnimationType type;
     public string trigger;
+    public float Speed = 1f;
 }
